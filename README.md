@@ -15,6 +15,8 @@ This repository documents the architecture, the verification lifecycle and the s
 - [Architecture](#architecture)
 - [Security](#security)
 - [What's not in this repo](#whats-not-in-this-repo)
+- [Known limitations](#known-limitations)
+- [Roadmap](#roadmap)
 - [Repository layout](#repository-layout)
 - [License](#license)
 
@@ -61,9 +63,27 @@ Session cookies use the `__Host-` prefix and SameSite=Strict, writes need the sa
 
 ## What's not in this repo
 - The product source code and the database schema.
-- Which record sources are used, how matching works, matching thresholds, rate-limit values and re-check schedules.
+- Which record sources are used, how matching works, matching thresholds, rate-limit values and re-check intervals.
 - Credentials, internal routes and internal service names.
 - Features that are built but switched off are not presented as working.
+
+## Known limitations
+What eyLord does not do today, stated plainly. Every point describes build `958a72a7dea0`.
+- **Florida only.** Verification against official state records, and the open region for professionals and their listings, cover Florida only.
+- **Sign-up by invitation, for now.** Public sign-up is temporarily limited to invited addresses.
+- **Built but switched off.** Automatic translation of listings, an in-app chat assistant, organic featured placement, per-listing fees, connected payout accounts for landlords and a platform commission on rent exist in the code but are switched off. None of them is offered to users.
+- **Online rent for independent landlords.** Rent is paid online only for the operator's own inventory. Tenants of other landlords cannot pay rent online yet.
+- **Payments made outside the platform.** Landlords cannot record rent received outside the platform; only the administrator can record such a payment.
+- **Payment confirmation in production.** A live payment is confirmed when the payer's browser, after the card form, asks the server to sync and the server reads the payment back. Live signed events from the payment provider are refused in this build, so there is no server-side backup confirmation in production.
+- **License re-check has no schedule of its own.** It runs when an administrator requests it or opens the verification queue; nothing runs it on a timer.
+
+## Roadmap
+Planned work, without dates. Nothing in this section is live in build `958a72a7dea0`.
+- Payment confirmation also through signed notifications sent directly by the payment provider, as a backup to the browser sync.
+- License re-check on a schedule chosen by the administrator: every day or every seven days.
+- Secure internal access for an operations assistant to validate licenses and run manual checks.
+- Automatic translation of each listing into every language the site offers.
+- Verification coverage for more states beyond Florida.
 
 ## Repository layout
 ```

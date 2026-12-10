@@ -11,7 +11,7 @@
 | Roles | Protected routes check the caller's role on the server; public sign-up always creates a Member |
 | Ownership | The owner id comes from the session; another owner's object answers 404 |
 | Bot protection | Bot challenge on sign-up, listing inquiries and password reset; the contact form uses a hidden trap field, a signed time token and a per-IP limit |
-| Payments | The server computes every amount; provider calls are limited to an allowlist of endpoints; provider events must carry a valid signature and are de-duplicated |
+| Payments | The server computes every amount; provider calls are limited to an allowlist of endpoints; provider events must carry a valid signature and are de-duplicated, and only test-mode events are accepted in this build |
 | Feature flags | Compiled in code; a change needs a new build |
 | Errors | JSON error codes for the API and the HTML shell for pages, without internal details |
 | Verification data | Private proof storage; government ID proofs deleted at the decision; no personal data in the verification log |

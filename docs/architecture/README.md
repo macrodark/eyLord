@@ -29,7 +29,7 @@ SVG files with CSS animation. They respect `prefers-reduced-motion`: with motion
 | [provider-verification.svg](animated/provider-verification.svg) | Application, automatic check, review, decision and license re-check |
 | [property-verification.svg](animated/property-verification.svg) | Owner record, claim lock, decision and publish gate |
 | [tenant-invitation.svg](animated/tenant-invitation.svg) | A one-time code, preview, atomic accept and the tenant portal |
-| [payment.svg](animated/payment.svg) | A server-set amount, the card form, read-back and a single finalization |
+| [payment.svg](animated/payment.svg) | A server-set amount, the card form, the browser's sync with read-back, and a single finalization |
 
 ## Notation
 | Element | Meaning |

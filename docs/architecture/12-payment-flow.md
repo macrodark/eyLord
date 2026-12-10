@@ -10,7 +10,8 @@ How a payment is created, confirmed and recorded.
 - The client sends only what to pay and an idempotency key; the server computes the amount and requires accepted terms.
 - Calls to the payment provider are limited to an allowlist of endpoints.
 - A payment is recorded once per checkout: a second finalization is a no-op.
-- Signed provider events are accepted for test mode only in this build; confirmation by reading the payment back works for both.
+- In production, a payment is confirmed when the payer's browser, after the card form, asks the server to sync; the server then reads the payment back from the provider and checks status, amount and checkout.
+- Signed provider events are accepted for test mode only in this build. Live events are refused, so in production they do not confirm payments and do not act as a backup ([known limitations](../../README.md#known-limitations)).
 - Live payment volume is not claimed here.
 - Animated version: [payment.svg](animated/payment.svg).
 
@@ -25,9 +26,9 @@ flowchart TB
   no["<b>Refused</b><br/>403, 409, or 503 when<br/>payments are unavailable"]
   p4["<b>4. Payment created</b><br/>allowlisted provider call;<br/>checkout open for 30 minutes"]
   p5["<b>5. Card form</b><br/>in the browser, provider script"]
-  p6["<b>6. Confirmation</b><br/>server reads the payment back:<br/>status, amount, checkout must match"]
+  p6["<b>6. Confirmation (production path)</b><br/>the browser asks the server to sync;<br/>the server reads the payment back:<br/>status, amount, checkout must match"]
   p7[("<b>7. Finalized once per checkout</b><br/>receipt; rent periods paid, listing<br/>window, package or boost")]
-  ev["<b>Signed provider events</b><br/>duplicates ignored; test-mode<br/>events only in this build"]
+  ev["<b>Signed provider events</b><br/>test mode only: live events are<br/>refused, so they never confirm<br/>a live payment in this build"]
   p1 --> p2
   p2 --> p3
   p3 -->|"blocked"| no
@@ -35,7 +36,7 @@ flowchart TB
   p4 --> p5
   p5 --> p6
   p6 --> p7
-  ev -.->|"also finalizes"| p7
+  ev -.->|"test mode only"| p7
   classDef sys fill:#F3F4F6,stroke:#374151,stroke-width:1.5px,color:#111827;
   classDef ext fill:#FFFFFF,stroke:#6B7280,stroke-width:1.5px,stroke-dasharray:5 4,color:#111827;
   classDef store fill:#E6EDF5,stroke:#1E3A5F,stroke-width:1.5px,color:#111827;

@@ -20,7 +20,7 @@ How a landlord connects a tenant, and how the connection ends.
 flowchart TB
   l1["<b>1. Landlord creates an invitation</b><br/>lease terms; optional email and property;<br/>expires in 1 to 30 days"]
   l2["<b>2. Code shown once</b><br/>only its hash is stored; the link<br/>carries the code after the #"]
-  sh["<b>3. Shared outside eyLord</b><br/>the landlord sends the link"]
+  op["<b>3. Invitee opens the link</b><br/>the app keeps the code for this tab<br/>and clears it from the address bar"]
   m1["<b>4. Member previews</b><br/>signed in; open, unexpired,<br/>email matches, landlord active"]
   no["<b>Refused</b><br/>invalid 404, used 409,<br/>expired 410, email 403"]
   ck["<b>5. Can accept?</b><br/>confirmed email, Member role,<br/>no landlord, no lease"]
@@ -28,8 +28,8 @@ flowchart TB
   tp["<b>7. Tenant portal</b><br/>lease and ledger, repairs,<br/>documents, messages"]
   dc["<b>8. Landlord disconnects</b><br/>lease archived; open checkouts<br/>canceled; back to Member"]
   l1 --> l2
-  l2 --> sh
-  sh --> m1
+  l2 --> op
+  op --> m1
   m1 -->|"fails"| no
   m1 -->|"valid"| ck
   ck -->|"yes"| ac
@@ -41,7 +41,7 @@ flowchart TB
   classDef fail fill:#FDF2F2,stroke:#B91C1C,stroke-width:2px,stroke-dasharray:5 4,color:#111827;
   classDef person fill:#FFFFFF,stroke:#111827,stroke-width:1.5px,color:#111827;
   classDef key fill:#FFFFFF,stroke:#FFFFFF,color:#374151,font-size:14px;
-  class l1,l2,m1,ck,ac,tp,dc sys; class sh ext; class no fail;
+  class l1,l2,op,m1,ck,ac,tp,dc sys; class no fail;
 ```
 
 </details>
