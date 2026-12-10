@@ -72,6 +72,7 @@ What eyLord does not do today, stated plainly. Every point describes build `958a
 - **Florida only.** Verification against official state records, and the open region for professionals and their listings, cover Florida only.
 - **Sign-up by invitation, for now.** Public sign-up is temporarily limited to invited addresses.
 - **Built but switched off.** Automatic translation of listings, an in-app chat assistant, organic featured placement, per-listing fees, connected payout accounts for landlords and a platform commission on rent exist in the code but are switched off. None of them is offered to users.
+- **Some screens in two languages.** Part of the landlord and professional screens is available in English and Spanish only; in Portuguese, Chinese and Japanese those texts appear in English until reviewed versions exist.
 - **Online rent for independent landlords.** Rent is paid online only for the operator's own inventory. Tenants of other landlords cannot pay rent online yet.
 - **Payments made outside the platform.** Landlords cannot record rent received outside the platform; only the administrator can record such a payment.
 - **Payment confirmation in production.** A live payment is confirmed when the payer's browser, after the card form, asks the server to sync and the server reads the payment back. Live signed events from the payment provider are refused in this build, so there is no server-side backup confirmation in production.
