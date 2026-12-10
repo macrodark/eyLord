@@ -1,0 +1,83 @@
+# eyLord
+
+**eyLord is a real-estate platform for finding a home to rent or buy. Verified providers publish listings, landlords run their rentals, and tenants manage their lease, all in one place.**
+
+eyLord brings six profiles together: visitors and members looking for a home, verified providers (realtors, brokers, landlords, companies and FSBO sellers), professionals invited by the operator, tenants, and the administrator. Before a provider can publish, eyLord checks the provider and each listed property against official state records.
+
+**Status: live at [eylord.com](https://eylord.com).** This repository describes build `958a72a7dea0`, the id that the site's public health endpoint reported when it was written. Public sign-up is limited to invited addresses today. Coverage today: Florida. No user or customer numbers are claimed.
+
+This repository documents the architecture, the verification lifecycle and the security controls. It does not contain the product source.
+
+## Table of contents
+- [Profiles](#profiles)
+- [Verification against official state records](#verification-against-official-state-records)
+- [Rental portal](#rental-portal)
+- [Architecture](#architecture)
+- [Security](#security)
+- [What's not in this repo](#whats-not-in-this-repo)
+- [Repository layout](#repository-layout)
+- [License](#license)
+
+## Profiles
+| Profile | How they get in | What they do |
+|---|---|---|
+| Visitor | No account | Search listings, send an inquiry, use the contact form |
+| Member | Public sign-up (invited addresses today) | Save and like listings, message listing owners, choose once between Member and Provider |
+| Verified provider | Approved application, automatic or by the administrator | Publish and pay for listings, packages and boosts; answer inquiries and conversations |
+| Invited professional | Administrator invitation, open region only | Own listings; landlords and property managers also run tenants, invitations, repairs, documents and messages |
+| Tenant | Created by the administrator or a landlord, or by accepting an invitation | Lease and payment ledger, rent and autopay, receipts, repairs, documents, messages |
+| Administrator | Operator account | Review queues and decisions, the operator's own inventory, settings and content |
+
+Details and the full capability matrix: [docs/profiles-and-capabilities.md](docs/profiles-and-capabilities.md).
+
+![Profiles and capabilities](docs/architecture/diagrams/04-profiles-and-capabilities.svg)
+
+## Verification against official state records
+- **Two levels:** the provider account, and every property the provider lists.
+- **Automatic first, a person when unclear:** a clean match against official records clears the provider in the same request. Anything else goes to the administrator's review queue. No source failure approves anything.
+- **One property, one active claim:** a property already claimed by another provider cannot be submitted again (409).
+- **License status follows the registry:** a license reported as not active suspends the account and hides its listings. When the license is active again, the account and its paid listings are restored automatically.
+- **Private proofs:** proofs are kept in private storage, government ID proofs are deleted at the decision, and the verification log stores no personal data.
+- **Extensible by design; today it covers Florida.** The region gate and the verification lifecycle are generic. The record adapters are Florida-specific today.
+
+![Provider verification, animated](docs/architecture/animated/provider-verification.svg)
+
+More: [docs/verification.md](docs/verification.md).
+
+## Rental portal
+- Landlords invite tenants with a one-time code. Only a hash of the code is stored, and accepting creates the lease and the Tenant role in one atomic write.
+- Tenants see their lease and payment ledger, open repair requests, read documents and message their landlord or the administrator.
+- Rent for the operator's own inventory is paid through the platform. Rent for other landlords' properties goes only through the landlord's connected payment account, which is switched off in code today.
+
+![Tenant invitation, animated](docs/architecture/animated/tenant-invitation.svg)
+
+## Architecture
+One edge function per deployment serves the JSON API and the page shell, with its own relational database and private proof storage. Sixteen diagrams cover context, containers, the request pipeline, the profiles, every lifecycle and the release identity: [docs/architecture](docs/architecture/README.md).
+
+![System context](docs/architecture/diagrams/01-system-context.svg)
+
+## Security
+Session cookies use the `__Host-` prefix and SameSite=Strict, writes need the same origin and a CSRF token, the tenant is compiled into the build, another owner's object answers 404, and payment amounts are computed on the server. Details: [docs/security.md](docs/security.md).
+
+## What's not in this repo
+- The product source code and the database schema.
+- Which record sources are used, how matching works, matching thresholds, rate-limit values and re-check schedules.
+- Credentials, internal routes and internal service names.
+- Features that are built but switched off are not presented as working.
+
+## Repository layout
+```
+README.md            this file
+GLOSSARY.md          terms used in the docs
+LICENSE, NOTICE      legal
+docs/
+  profiles-and-capabilities.md
+  verification.md
+  security.md
+  data.md
+  deployment.md
+  architecture/      16 diagram pages, diagrams/ (SVG, PNG, Mermaid), animated/
+```
+
+## License
+Copyright (c) 2026 MACRODARK LLC. All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
